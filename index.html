@@ -112,9 +112,9 @@ h1{font-size:clamp(29px,7.5vw,46px);line-height:1.35;letter-spacing:-.04em;color
 .fullshot{position:absolute;z-index:9;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#121413;transform-origin:44% 35%;transform:scale(.45);opacity:0;visibility:hidden;pointer-events:none;transition:transform 710ms cubic-bezier(.22,.73,.25,1) var(--takeover),opacity .43s ease var(--takeover),visibility 0s var(--takeover)}
 .open .fullshot{transform:scale(1);opacity:1;visibility:visible;pointer-events:auto}
 .fullshot img{position:relative;width:100%;height:100%;min-height:0;display:block;object-fit:cover;object-position:50% var(--photo-position,50%)}
-.fullshot #giftCaption{position:relative;min-height:0;background:#151410;padding:15px max(12px,env(safe-area-inset-right)) max(17px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));text-align:center;color:#fff4df;font-size:clamp(22px,7.1vw,36px);line-height:1.55;font-weight:900;direction:rtl}
-.reaction{display:inline-block;margin-inline-start:.37em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;font-size:.83em;vertical-align:.04em}
-.lead{position:absolute;z-index:7;top:30%;left:12px;right:12px;margin:0;text-align:center;color:#fbf0dc;font-size:clamp(21px,6.6vw,40px);font-weight:800;line-height:1.38;text-shadow:0 2px 16px #12100a;opacity:0;visibility:hidden;pointer-events:none}
+.fullshot #giftCaption{position:relative;min-height:0;background:#151410;padding:15px max(12px,env(safe-area-inset-right)) max(17px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));text-align:center;color:#fff4df;font-size:clamp(20px,6.8vw,36px);line-height:1.52;font-weight:900;direction:rtl}
+.reaction{display:inline-block;margin-inline-start:.37em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;font-size:1.1em;color:#ffce56;vertical-align:-.035em}
+.lead{position:absolute;z-index:7;top:max(calc(env(safe-area-inset-top) + 18px),12%);left:15px;right:15px;margin:0;text-align:center;color:#fbf0dc;font-size:clamp(21px,6.6vw,40px);font-weight:800;line-height:1.38;text-shadow:0 2px 16px #12100a;opacity:0;visibility:hidden;pointer-events:none}
 .open .status{opacity:0;transition:opacity .18s ease calc(var(--lead-in) - 180ms)}
 .open .heading{opacity:0;transition-delay:calc(var(--lead-in) - 340ms)}
 .open .lead:not(:empty){animation:leadLine 930ms ease var(--lead-in) both}
@@ -123,9 +123,18 @@ h1{font-size:clamp(29px,7.5vw,46px);line-height:1.35;letter-spacing:-.04em;color
 .fullshot #giftCaption[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.screen{--lead-in:780ms;--reveal:1730ms;--takeover:1870ms}.open .photo{opacity:0}.fullshot{transform:none}.open .lead:not(:empty){animation:leadLine 930ms linear var(--lead-in) both!important}}
 
-.lock-body{padding-top:22px}
-.word-face{display:grid;place-items:center;cursor:pointer;touch-action:manipulation;margin:2px auto 0;width:100%;height:54px;border:1px solid #8a81716e;border-radius:5px;background:linear-gradient(150deg,#5c5c53,#383b38 73%,#303332);box-shadow:inset 0 1px #b7baa36b,inset 0 -2px 4px #131713,0 2px 4px #0c100e;color:#f0d9ad;font:850 28px/1 Cairo,Tahoma,Arial,sans-serif;text-shadow:0 1px #131611}
-.word-face:focus-visible{outline:2px solid #f2d294;outline-offset:3px}.word-face:active{background:#555348}
+.lock{left:113px;top:59px;width:124px;height:105px}
+.shackle{left:26px;top:-41px;width:72px;height:63px;border-width:10px;border-radius:38px 38px 0 0}
+.shackle::after{left:-8px;right:-8px;top:-8px;height:43px}
+.lock-body{inset:0;display:grid;place-items:center;padding:0;overflow:visible;border-radius:17px 17px 12px 12px;border:1px solid #252624;border-top-color:#b4b8aa;background:repeating-linear-gradient(0deg,#d5dfd509 0 1px,transparent 1px 3px),linear-gradient(115deg,#78817e,#606760 18%,#37423e 52%,#252f2d 85%,#414b43);box-shadow:inset 0 2px 1px #e0e6d878,inset 0 0 0 3px #1c252244,inset 0 -9px 9px #161f1ea6,1px 7px 0 #1c2522,1px 13px 17px #100d0bb8;transition:inset .18s ease}
+.lock-body::before,.lock-body::after{content:"";top:auto;bottom:8px;width:18px;height:2px;border-radius:1px;background:#17221f;box-shadow:0 1px #a7b0a64c}.lock-body::before{left:10px}.lock-body::after{right:10px}
+.typing .lock-body{inset:0 -17px}
+.typing .entry{width:calc(100% - 18px);margin:0}
+.typing .entry input{font-size:17px;padding-inline:0}
+
+.word-face{display:grid;place-items:center;cursor:pointer;touch-action:manipulation;margin:10px auto 0;width:90px;height:62px;border:0;border-radius:8px;background:transparent;color:#171e1b;font:900 31px/1 Cairo,Tahoma,Arial,sans-serif;text-shadow:0 1px #c9cfbbbc,0 -1px #101612;transition:color .16s}
+.word-face:hover{color:#101714}
+.word-face:focus-visible{outline:2px solid #f2d294;outline-offset:3px}.word-face:active{color:#090f0d}
 .word-face[hidden],.entry[hidden]{display:none}
 .open .entry{pointer-events:none}
 </style>
@@ -151,7 +160,6 @@ h1{font-size:clamp(29px,7.5vw,46px);line-height:1.35;letter-spacing:-.04em;color
         <form class="lock" id="lock" aria-describedby="feedback" autocomplete="off">
           <div class="shackle" aria-hidden="true"></div>
           <div class="lock-body">
-            <span class="hint" id="hint"></span>
             <button type="button" class="word-face" id="wordFace" aria-controls="entry" aria-expanded="false"></button>
             <div class="entry" id="entry" hidden><input type="text" enterkeyhint="go" id="word" placeholder="اكتب الكلمة" required maxlength="120" dir="auto" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="كلمة السر"><button type="submit" aria-label="افتح القفل"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           </div>
@@ -174,12 +182,12 @@ const showFallback=()=>{image.src=fullImage.src='data:image/svg+xml;charset=utf-
 if(CONFIG.photo){image.addEventListener('error',showFallback,{once:true});image.src=fullImage.src=CONFIG.photo;}else showFallback();
 q('#lead').textContent=CONFIG.lead;
 if(CONFIG.caption){q('#captionText').textContent=CONFIG.caption;q('#reaction').textContent=CONFIG.reaction;giftCaption.hidden=false;}
-const hint=q('#hint'), wordFace=q('#wordFace'), entry=q('#entry');
-hint.textContent=CONFIG.hint;
+const wordFace=q('#wordFace'), entry=q('#entry');
+wordFace.title=CONFIG.hint;
 wordFace.textContent=CONFIG.password;
 wordFace.addEventListener('click',()=>{
   entry.hidden=false;wordFace.hidden=true;wordFace.setAttribute('aria-expanded','true');
-  hint.textContent=CONFIG.password;word.focus({preventScroll:true});
+  form.classList.add('typing');word.focus({preventScroll:true});
   feedback.textContent='';
 });
 feedback.textContent='الكلمة مكتوبة على القفل';
